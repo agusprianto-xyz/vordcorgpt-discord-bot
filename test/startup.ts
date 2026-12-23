@@ -6,7 +6,7 @@ export function loginHint(err: unknown): string {
   const hint =
     code === "TokenInvalid"
       ? "DISCORD_TOKEN salah atau sudah di-reset. Salin token baru dari Developer Portal > Bot, tanpa tanda kutip atau spasi."
-      : "Cek DISCORD_TOKEN dan koneksi hosting, lalu deploy ulang.";
+      : "Cek DISCORD_TOKEN dan koneksi hosting, lalu deploy ulang!";
   return `GAGAL LOGIN ke Discord: ${text(err)}\n${hint}`;
 }
 
