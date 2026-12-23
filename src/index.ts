@@ -1,8 +1,9 @@
-import { Client, Events, GatewayIntentBits } from "discord.js";
+import { Client, Events, GatewayIntentBits, Routes } from "discord.js";
 import { commands } from "./commands/index.js";
 import type { Ctx } from "./commands/types.js";
 import { loadConfig } from "./config.js";
 import { handleInteraction } from "./dispatch.js";
+import { loginHint, registerHint } from "./startup.js";
 import { checkSite } from "./health.js";
 import { createAutomodHandler } from "./moderation/auto.js";
 import { createWarningStore } from "./moderation/store.js";
@@ -33,6 +34,11 @@ const ctx: Ctx = {
 
 client.once(Events.ClientReady, (c) => {
   console.log(`Bot online sebagai ${c.user.tag} dengan ${commands.length} command`);
+  // Daftar ulang setiap start (aman diulang), jadi di hosting tidak perlu menjalankan "npm run register".
+  c.rest
+    .put(Routes.applicationGuildCommands(config.clientId, config.guildId), { body: commands.map((cmd) => cmd.data) })
+    .then(() => console.log(`${commands.length} slash command terdaftar di server ${config.guildId}`))
+    .catch((err) => console.error(registerHint(err)));
   if (startDailyTip({ config, api: ctx.api, fetchChannel: (id) => c.channels.fetch(id) })) {
     console.log(`Tip harian aktif, dikirim mulai jam ${config.dailyTipHourUtc}:00 UTC`);
   }
@@ -55,4 +61,8 @@ process.on("unhandledRejection", (err) => console.error("unhandledRejection:", (
 process.on("SIGTERM", () => void client.destroy());
 process.on("SIGINT", () => void client.destroy());
 
-void client.login(config.token);
+// Gagal login harus keluar dengan kode 1, supaya hosting menandainya "Crashed", bukan "Completed".
+client.login(config.token).catch((err) => {
+  console.error(loginHint(err));
+  process.exit(1);
+});
