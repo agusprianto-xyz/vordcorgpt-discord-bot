@@ -1,4 +1,4 @@
-import { Client, Events, GatewayIntentBits, Routes } from "discord.js";
+import { ActivityType, Client, Events, GatewayIntentBits, Routes } from "discord.js";
 import { commands } from "./commands/index.js";
 import type { Ctx } from "./commands/types.js";
 import { loadConfig } from "./config.js";
@@ -19,6 +19,7 @@ const config = loadConfig();
 const client = new Client({
   intents: [GatewayIntentBits.Guilds, GatewayIntentBits.AutoModerationExecution],
   allowedMentions: { parse: [] },
+  presence: { status: "online", activities: [{ name: "/help", type: ActivityType.Listening }] },
 });
 
 const ctx: Ctx = {
