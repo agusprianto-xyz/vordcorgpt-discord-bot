@@ -15,6 +15,6 @@ export const BRAND = {
     name: "VordcorGPT",
     url: "https://vordcorgpt.vercel.app",
     description:
-      "A multi-model AI workspace bringing Gemini, GPT, Claude, DeepSeek, Kimi, Qwen, and Llama into one interface, with document analysis, real-time web search, image generation, and live code preview. Free with a daily quota.",
+      "A multi-model AI workspace bringing Gemini, DeepSeek, Kimi, Qwen, Llama and more into one interface, with document analysis, real-time web search, image generation, and live code preview. Free with a daily quota.",
   },
 } as const;
