@@ -17,7 +17,8 @@ export const MODEL_OPTIONS: readonly ModelOption[] = [
   { key: "llama-70b", label: "Llama 3.3 70B (Groq)", id: "groq/llama-3.3-70b-versatile", provider: "groq" },
   { key: "qwen-coder", label: "Qwen 2.5 Coder 32B", id: "openrouter/qwen/qwen-2.5-coder-32b-instruct", provider: "openrouter" },
   { key: "deepseek", label: "DeepSeek V3", id: "deepseek/deepseek-chat", provider: "deepseek" },
-  { key: "gpt-4o-mini", label: "GPT-4o Mini", id: "openai/gpt-4o-mini", provider: "openai" },
+  // Model resmi Anthropic dan OpenAI dikunci di VordcorGPT; lewat BazaarLink tetap tersedia.
+  { key: "gpt-4o", label: "GPT-4o (BazaarLink)", id: "bazaarlink/gpt-4o", provider: "bazaarlink" },
 ];
 
 export const DEFAULT_MODEL_KEY = "default";
